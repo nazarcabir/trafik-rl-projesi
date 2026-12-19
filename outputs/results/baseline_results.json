@@ -1,0 +1,71 @@
+{
+  "controller": "Baseline (Sabit Zamanlı)",
+  "scenario": "asymmetric_main",
+  "seed": 9101,
+  "sim_duration": 1800,
+  "steps_recorded": 1800,
+  "avg_waiting_time_s": 35.921,
+  "avg_queue_length": 18.982,
+  "max_queue_length": 69,
+  "total_co2_mg": 242822500.41,
+  "total_co2_g": 242822.5,
+  "co2_partial_g": null,
+  "co2_coverage": 1.0,
+  "co2_missing_steps": 0,
+  "emission_value": 242822.5,
+  "emission_unit": "g CO₂",
+  "emission_method": "sumo_co2_hbefa3",
+  "used_emission_proxy": false,
+  "emission_proxy_name": null,
+  "total_proxy_emission": 35203.0,
+  "total_vehicles_planned": 980,
+  "vehicles_pending_entry": 0,
+  "vehicles_unfinished_after_entry": 62,
+  "completion_rate_pct": 93.67,
+  "mean_entry_delay_s": 1.021,
+  "p95_waiting_time_s": 145.0,
+  "total_vehicles_entered": 980,
+  "total_vehicles_passed": 918,
+  "avg_travel_time_s": 77.564,
+  "total_collisions": 0,
+  "per_approach_avg_queue": {
+    "north": 12.038,
+    "south": 5.845,
+    "east": 0.506,
+    "west": 0.594
+  },
+  "phase_changes": 52,
+  "baseline_schedule": [
+    {
+      "name": "NS_GREEN",
+      "duration": 30,
+      "state": "GGGgrrrrGGGgrrrr"
+    },
+    {
+      "name": "NS_YELLOW",
+      "duration": 3,
+      "state": "yyyyrrrryyyyrrrr"
+    },
+    {
+      "name": "ALL_RED_1",
+      "duration": 1,
+      "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+      "name": "EW_GREEN",
+      "duration": 30,
+      "state": "rrrrGGGgrrrrGGGg"
+    },
+    {
+      "name": "EW_YELLOW",
+      "duration": 3,
+      "state": "rrrryyyyrrrryyyy"
+    },
+    {
+      "name": "ALL_RED_2",
+      "duration": 1,
+      "state": "rrrrrrrrrrrrrrrr"
+    }
+  ],
+  "cycle_length_s": 68
+}

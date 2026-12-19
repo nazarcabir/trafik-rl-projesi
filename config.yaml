@@ -1,0 +1,251 @@
+# ==============================================================================
+# ÖĞRENEN TRAFİK IŞIKLARI — MERKEZİ KONFİGÜRASYON DOSYASI (config.yaml)
+# Tüm simülasyon, trafik talebi, ödül, PPO eğitimi, değerlendirme, GIF ve
+# dashboard parametreleri tek merkezden yönetilir.
+# ==============================================================================
+
+project:
+  name: "Öğrenen Trafik Işıkları"
+  subtitle: "SUMO + Pekiştirmeli Öğrenme (PPO) ile Akıllı Kavşak Kontrol Sistemi"
+  language: "tr"
+  seed: 42
+
+paths:
+  net_file: "env/network/net.xml"
+  route_file: "env/routes/rou.xml"
+  sumocfg_file: "env/network/network.sumocfg"
+  models_dir: "outputs/models"
+  checkpoints_dir: "outputs/models/checkpoints"
+  best_model_path: "outputs/models/best_model.zip"
+  latest_checkpoint_path: "outputs/models/latest_checkpoint.zip"
+  graphs_dir: "outputs/graphs"
+  learning_curve_path: "outputs/graphs/learning_curve.png"
+  gifs_dir: "outputs/gifs"
+  baseline_gif_path: "outputs/gifs/baseline.gif"
+  comparison_video_path: "outputs/gifs/comparison.mp4"
+  rl_gif_path: "outputs/gifs/rl_agent.gif"
+  logs_dir: "outputs/logs"
+  training_log_csv: "outputs/logs/training_log.csv"
+  training_error_log: "outputs/logs/training_error.log"
+  results_dir: "outputs/results"
+  baseline_results_json: "outputs/results/baseline_results.json"
+  comparison_results_json: "outputs/results/comparison_results.json"
+  comparison_results_csv: "outputs/results/comparison_results.csv"
+  multi_seed_results_json: "outputs/results/multi_seed_results.json"
+  scenario_results_json: "outputs/results/scenario_results.json"
+
+simulation:
+  seed: 42
+  step_length: 1.0            # SUMO fiziksel simülasyon adım süresi (saniye)
+  duration: 1800              # Toplam simülasyon süresi (saniye = 30 dakika)
+  decision_interval: 5        # RL ajanının karar aralığı (saniye)
+  tls_id: "A0"                # Kavşak trafik ışığı kimliği
+  approaches:
+    north: "top0A0"
+    south: "bottom0A0"
+    east: "right0A0"
+    west: "left0A0"
+  approach_lanes:
+    north: ["top0A0_0", "top0A0_1"]
+    south: ["bottom0A0_0", "bottom0A0_1"]
+    east: ["right0A0_0", "right0A0_1"]
+    west: ["left0A0_0", "left0A0_1"]
+  outgoing_edges:
+    north: "A0top0"
+    south: "A0bottom0"
+    east: "A0right0"
+    west: "A0left0"
+
+traffic_light:
+  min_green: 10               # Minimum yeşil süresi (saniye) - güvenlik kuralı
+  max_green: 90               # Maksimum yeşil süresi (saniye) - adalet/kilitlenme önleme
+  yellow_time: 3              # Sarı geçiş süresi (saniye) - güvenlik kuralı
+  all_red_time: 1             # Tüm kırmızı kavşak boşaltma süresi (saniye) - güvenlik kuralı
+  # net.xml üzerindeki 16 bağlantıya göre doğrulanmış güvenli faz durumları:
+  # İndeks 0-3: Kuzey (top0A0), 4-7: Doğu (right0A0), 8-11: Güney (bottom0A0), 12-15: Batı (left0A0)
+  phases:
+    ns_green:  "GGGgrrrrGGGgrrrr"
+    ns_yellow: "yyyyrrrryyyyrrrr"
+    all_red:   "rrrrrrrrrrrrrrrr"
+    ew_green:  "rrrrGGGgrrrrGGGg"
+    ew_yellow: "rrrryyyyrrrryyyy"
+  baseline:
+    ns_green_duration: 30     # Sabit zamanlı Baseline Kuzey-Güney yeşil süresi (s)
+    ew_green_duration: 30     # Sabit zamanlı Baseline Doğu-Batı yeşil süresi (s)
+
+vehicle_types:
+  car:
+    id: "car"
+    accel: 2.6
+    decel: 4.5
+    sigma: 0.5
+    length: 4.5
+    minGap: 2.5
+    maxSpeed: 13.89
+    color: "0.22,0.56,0.92"
+    emissionClass: "HBEFA3/PC_G_EU4"
+    probability: 0.82
+  van:
+    id: "van"
+    accel: 2.0
+    decel: 4.0
+    sigma: 0.5
+    length: 5.8
+    minGap: 2.8
+    maxSpeed: 12.50
+    color: "0.95,0.68,0.18"
+    emissionClass: "HBEFA3/LDV_G_EU4"
+    probability: 0.10
+  bus:
+    id: "bus"
+    accel: 1.4
+    decel: 3.5
+    sigma: 0.5
+    length: 11.0
+    minGap: 3.0
+    maxSpeed: 11.11
+    color: "0.86,0.28,0.28"
+    emissionClass: "HBEFA3/Bus"
+    probability: 0.08
+
+turn_ratios:
+  straight: 0.72
+  right: 0.16
+  left: 0.12
+
+# Trafik senaryoları (her zaman dilimi araç/saat cinsinden yaklaşım başına geliş hızı)
+scenarios:
+  asymmetric_main:
+    label: "Ana Asimetrik Senaryo (Kuzey-Güney Yoğun + Zirve Dalga)"
+    description: "Kuzey-Güney yönünde yoğun ve zamanla artan, Doğu-Batı yönünde daha seyrek gerçekçi trafik talebi."
+    periods:
+      - begin: 0
+        end: 600
+        rates_vph: {north: 680, south: 640, east: 180, west: 160}
+      - begin: 600
+        end: 1200
+        rates_vph: {north: 980, south: 920, east: 210, west: 190}
+      - begin: 1200
+        end: 1800
+        rates_vph: {north: 740, south: 700, east: 280, west: 250}
+
+  low_traffic:
+    label: "Düşük Trafik"
+    description: "Tüm yaklaşımlarda seyrek ve akıcı trafik koşulları."
+    periods:
+      - begin: 0
+        end: 1800
+        rates_vph: {north: 260, south: 240, east: 160, west: 150}
+
+  heavy_traffic:
+    label: "Yoğun Trafik"
+    description: "Tüm yönlerde yüksek yoğunluklu kavşak zorlama senaryosu."
+    periods:
+      - begin: 0
+        end: 1800
+        rates_vph: {north: 780, south: 740, east: 540, west: 520}
+
+  ns_heavy:
+    label: "Kuzey-Güney Yoğun Trafik"
+    description: "Kuzey-Güney ekseninde çok yoğun, Doğu-Batı ekseninde çok seyrek trafik."
+    periods:
+      - begin: 0
+        end: 1800
+        rates_vph: {north: 1020, south: 980, east: 140, west: 130}
+
+  ew_heavy:
+    label: "Doğu-Batı Yoğun Trafik"
+    description: "Eğitimde baskın olmayan yönün tersine Doğu-Batı ekseninin çok yoğun olduğu test."
+    periods:
+      - begin: 0
+        end: 1800
+        rates_vph: {north: 160, south: 150, east: 960, west: 920}
+
+  sudden_surge:
+    label: "Ani Trafik Artışı"
+    description: "Normal akış sırasında 600-1100. saniyeler arasında ani yoğunluk patlaması."
+    periods:
+      - begin: 0
+        end: 600
+        rates_vph: {north: 380, south: 360, east: 220, west: 200}
+      - begin: 600
+        end: 1100
+        rates_vph: {north: 1100, south: 1050, east: 240, west: 220}
+      - begin: 1100
+        end: 1800
+        rates_vph: {north: 420, south: 400, east: 300, west: 280}
+
+  oscillating:
+    label: "Dalgalı Trafik"
+    description: "Kuzey-Güney ve Doğu-Batı yoğunluğunun 450 saniyelik periyotlarla yer değiştirdiği senaryo."
+    periods:
+      - begin: 0
+        end: 450
+        rates_vph: {north: 900, south: 860, east: 180, west: 160}
+      - begin: 450
+        end: 900
+        rates_vph: {north: 200, south: 180, east: 880, west: 840}
+      - begin: 900
+        end: 1350
+        rates_vph: {north: 920, south: 880, east: 200, west: 180}
+      - begin: 1350
+        end: 1800
+        rates_vph: {north: 220, south: 200, east: 860, west: 820}
+
+reward:
+  # R_t = -(w1 * W_norm + w2 * Q_norm + w3 * E_norm)
+  w_waiting: 0.45             # w1: Bekleme süresi ağırlığı
+  w_queue: 0.35               # w2: Kuyruk / duran araç ağırlığı
+  w_emission: 0.20            # w3: CO2 emisyonu (veya vekil ölçüt) ağırlığı
+  # Normalizasyon ölçek faktörleri (farklı birimlerin baskınlığını önlemek için - saniye başı ortalamalar)
+  waiting_scale: 300.0        # Yaklaşımlardaki anlık toplam bekleme süresi normalizasyonu (araç-saniye)
+  queue_scale: 25.0           # Anlık duran araç sayısı normalizasyonu (araç)
+  emission_scale: 50000.0     # Anlık toplam CO2 emisyon hızı normalizasyonu (mg/s)
+  proxy_emission_scale: 30.0  # Vekil ölçüt kullanılırsa normalizasyon ölçeği (duran araç)
+  clip_min: -5.0              # Aşırı ödül dalgalanmasını önlemek için alt sınır
+  clip_max: 0.0               # Ödül üst sınırı
+
+ppo:
+  seed: 42
+  learning_rate: 0.0003
+  n_steps: 1024               # Güncelleme başına toplanan adım sayısı
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.015             # Keşfi destekleyen entropi katsayısı
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  total_timesteps: 20000      # Laptop CPU için dengeli eğitim adımı (~72 bölüm, ~28 dk)
+  checkpoint_freq: 10000      # Her N adımda bir checkpoint kaydet
+  eval_freq: 5000             # En iyi modeli seçmek için değerlendirme sıklığı
+  include_clock: true
+  domain_randomization: true  # Eğitimde farklı yön yoğunluklarına genelleme desteği
+
+evaluation:
+  validation_seeds: [7101, 7102]
+  training_seeds: [42, 84]
+  main_seed: 9101
+  main_scenario: "asymmetric_main"
+  multi_seeds: [9101, 9102, 9103, 9104, 9105]
+  extra_scenarios:
+    - "low_traffic"
+    - "heavy_traffic"
+    - "ns_heavy"
+    - "ew_heavy"
+    - "sudden_surge"
+    - "oscillating"
+  emission_unit: "g"          # Raporlama birimi: "g" (gram CO2)
+
+gif:
+  start_time: 650             # Zirve trafik yoğunluğunun belirgin olduğu kesit başlangıcı (s)
+  num_steps: 180              # Yakalanacak simülasyon adımı sayısı (150-200 aralığında)
+  frame_stride: 1             # Her simülasyon saniyesinde bir kare
+  fps: 8                      # GIF oynatma hızı (kare/saniye)
+  dpi: 110                    # Görsel çözünürlük
+  view_radius: 135.0          # Kavşak merkezinden görünüm yarıçapı (metre)
+
+dashboard:
+  default_theme: "light"
+  title: "Öğrenen Trafik Işıkları"

@@ -1,0 +1,49 @@
+# Sanal ortamlar
+.venv/
+venv/
+env/nets/
+
+# Python önbellek ve derleme dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# IDE ve işletim sistemi dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Geçici SUMO ve simülasyon çıktıları
+*.tripinfo.xml
+*.summary.xml
+*.stat.xml
+*.tmp
+outputs/logs/*.tmp
+outputs/gifs/frames_*/
+
+# Not: Sunum ve demo modu için gerekli olan aşağıdaki çıktılar bilinçli olarak Git'te tutulur:
+# - outputs/results/baseline_results.json
+# - outputs/results/comparison_results.json
+# - outputs/results/comparison_results.csv
+# - outputs/results/multi_seed_results.json
+# - outputs/results/scenario_results.json
+# - outputs/graphs/learning_curve.png
+# - outputs/gifs/baseline.gif
+# - outputs/gifs/rl_agent.gif
+# - outputs/models/best_model.zip
+# - outputs/logs/training_log.csv
+
+# Çok büyük ara checkpoint dosyalarını hariç tut
+outputs/models/checkpoints/
+
+# Yerel ve ara çıktılar
+*.log
+outputs/**/models/checkpoints/
+outputs/**/models/*_backup_*.zip
+outputs/**/logs/*_backup_*.csv
+outputs/logs/custom_*.rou.xml

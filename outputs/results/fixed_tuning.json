@@ -1,0 +1,195 @@
+{
+  "selected_plan": [
+    25,
+    10
+  ],
+  "validation_candidates": [
+    {
+      "plan": [
+        20,
+        20
+      ],
+      "mean_waiting_s": 36.4195
+    },
+    {
+      "plan": [
+        30,
+        30
+      ],
+      "mean_waiting_s": 43.2185
+    },
+    {
+      "plan": [
+        25,
+        10
+      ],
+      "mean_waiting_s": 7.0225
+    },
+    {
+      "plan": [
+        30,
+        15
+      ],
+      "mean_waiting_s": 11.280000000000001
+    },
+    {
+      "plan": [
+        40,
+        15
+      ],
+      "mean_waiting_s": 9.0445
+    },
+    {
+      "plan": [
+        45,
+        15
+      ],
+      "mean_waiting_s": 10.0395
+    },
+    {
+      "plan": [
+        50,
+        20
+      ],
+      "mean_waiting_s": 12.177
+    },
+    {
+      "plan": [
+        60,
+        20
+      ],
+      "mean_waiting_s": 12.324
+    }
+  ],
+  "runs": [
+    {
+      "seed": 7101,
+      "plan": [
+        20,
+        20
+      ],
+      "waiting_s": 36.699
+    },
+    {
+      "seed": 7101,
+      "plan": [
+        30,
+        30
+      ],
+      "waiting_s": 49.214
+    },
+    {
+      "seed": 7101,
+      "plan": [
+        25,
+        10
+      ],
+      "waiting_s": 7.011
+    },
+    {
+      "seed": 7101,
+      "plan": [
+        30,
+        15
+      ],
+      "waiting_s": 11.022
+    },
+    {
+      "seed": 7101,
+      "plan": [
+        40,
+        15
+      ],
+      "waiting_s": 8.982
+    },
+    {
+      "seed": 7101,
+      "plan": [
+        45,
+        15
+      ],
+      "waiting_s": 10.175
+    },
+    {
+      "seed": 7101,
+      "plan": [
+        50,
+        20
+      ],
+      "waiting_s": 11.536
+    },
+    {
+      "seed": 7101,
+      "plan": [
+        60,
+        20
+      ],
+      "waiting_s": 11.705
+    },
+    {
+      "seed": 7102,
+      "plan": [
+        20,
+        20
+      ],
+      "waiting_s": 36.14
+    },
+    {
+      "seed": 7102,
+      "plan": [
+        30,
+        30
+      ],
+      "waiting_s": 37.223
+    },
+    {
+      "seed": 7102,
+      "plan": [
+        25,
+        10
+      ],
+      "waiting_s": 7.034
+    },
+    {
+      "seed": 7102,
+      "plan": [
+        30,
+        15
+      ],
+      "waiting_s": 11.538
+    },
+    {
+      "seed": 7102,
+      "plan": [
+        40,
+        15
+      ],
+      "waiting_s": 9.107
+    },
+    {
+      "seed": 7102,
+      "plan": [
+        45,
+        15
+      ],
+      "waiting_s": 9.904
+    },
+    {
+      "seed": 7102,
+      "plan": [
+        50,
+        20
+      ],
+      "waiting_s": 12.818
+    },
+    {
+      "seed": 7102,
+      "plan": [
+        60,
+        20
+      ],
+      "waiting_s": 12.943
+    }
+  ],
+  "input_sha256": "cb90ec77c5cc3e5a7e52e4da64bb44cd64ece101161080b9618a8f2a1f886385"
+}

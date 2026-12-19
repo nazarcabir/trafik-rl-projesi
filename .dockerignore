@@ -1,0 +1,13 @@
+.venv/
+venv/
+env/nets/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+outputs/models/checkpoints/
+outputs/logs/*.rou.xml
+*.tmp
+outputs/runs/*/models/checkpoints/
+outputs/models/*_backup_*.zip
+outputs/logs/*_backup_*.csv
